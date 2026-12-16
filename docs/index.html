@@ -21,7 +21,7 @@
   .logos span { display: grid; place-items: center; height: 64px; padding: 10px 16px; background: #fff; border-radius: 12px; }
   .logos span[hidden] { display: none; }
   .logos img { max-height: 44px; max-width: 140px; width: auto; }
-  .credit { position: fixed; z-index: 2; right: 16px; bottom: 16px; font-size: 13px; }
+  .credit { position: fixed; z-index: 2; right: 16px; bottom: 16px; margin: 0; font-size: 13px; color: var(--soft); }
   .credit a { color: var(--soft); }
   @media (max-width: 800px) {
     .hero { align-items: flex-end; padding-bottom: 56px; }
@@ -38,7 +38,7 @@
   <a class="brand" href="./">ePortfolio</a>
   <a href="./" aria-current="page">Home</a>
   <a href="projects/">Projects</a>
-  <a href="publications/">Publications</a>
+  <a href="publications/">Papers</a>
   <a href="experience/">Experience</a>
 </nav>
 
@@ -73,10 +73,7 @@
   </div>
 </main>
 
-<p class="credit"><a href="projects/durban-harbour/">Background: Durban Harbour in 3D →</a></p>
-<p class="credit"><a href="projects/Thesis/">Background: BSc Thesis →</a></p>
-<p class="credit"><a href="projects/traffic/">Background: Traffic Analysis →</a></p>
-<p class="credit"><a href="projects/air-quality/">Background: Air Quality Analysis →</a></p>
+<p class="credit">Background: Durban Harbour in 3D</p>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">

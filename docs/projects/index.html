@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Projects · ePortfolio</title>
+<title>Projects · Julian Scharler</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
@@ -13,6 +13,7 @@
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 24px; padding-bottom: 48px; }
   .card { display: flex; flex-direction: column; background: var(--card); border-radius: 20px; overflow: hidden; text-decoration: none; transition: transform .2s; }
   a.card:hover { transform: translateY(-4px); }
+  .card video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--line); display: block; }
   .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--line); }
   .card .body { padding: 18px 20px 22px; }
   .card h3 { font-size: 22px; margin-bottom: 6px; }
@@ -27,7 +28,7 @@
   <a class="brand" href="../">ePortfolio</a>
   <a href="../">Home</a>
   <a href="./" aria-current="page">Projects</a>
-  <a href="../publications/">Publications</a>
+  <a href="../publications/">Papers</a>
   <a href="../experience/">Experience</a>
 </nav>
 
@@ -63,8 +64,9 @@
       </div>
     </a>
     -->
-    <a class="card" href="Thesis/">
-      <img src="../assets/img/thesis-thumb.jpg" alt="Describe the picture" loading="lazy">
+    <!-- EDIT: paste your thesis link between the quotes in href="…" -->
+    <a class="card" href="https://fse.studenttheses.ub.rug.nl/34604/" target="_blank" rel="noopener">
+      <img src="../assets/img/thesis.png" alt="Describe the picture" loading="lazy">
       <div class="body">
         <div class="meta">Tools · Topic</div>
         <h3>BSc Thesis</h3>
@@ -72,17 +74,17 @@
       </div>
     </a>
 
-    <a class="card" href="flood-mapping/">
+    <div class="card">
       <img src="../assets/img/mozambique.png" alt="Describe the picture" loading="lazy">
       <div class="body">
         <div class="meta">Tools · Topic</div>
         <h3>Flood Mapping</h3>
         <p>Project completed in SNAP and QGIS, to map the extent of the January 2026 floods in Mozambique.</p>
       </div>
-    </a>
+    </div>
 
-    <a class="card" href="air-quality/">
-      <img src="../assets/img/air-quality-thumb.jpg" alt="Describe the picture" loading="lazy">
+    <a class="card" href="https://github.com/JulianS1/ForecastingAirPollution" target="_blank" rel="noopener">
+      <img src="../assets/img/air-quality.png" alt="Describe the picture" loading="lazy">
       <div class="body">
         <div class="meta">Tools · Topic</div>
         <h3>Air Quality</h3>
@@ -90,20 +92,33 @@
       </div>
     </a>
 
-    <a class="card" href="traffic/">
-      <img src="../assets/img/traffic-thumb.jpg" alt="Describe the picture" loading="lazy">
+    <div class="card">
+      <!-- Video plays while the mouse is over the tile (see script at the bottom) -->
+      <video class="hover-play" src="../assets/img/traffic.webm" muted loop playsinline preload="auto" aria-label="Traffic simulation of self-driving cars"></video>
       <div class="body">
         <div class="meta">Tools · Topic</div>
         <h3>Self-driving Cars' Traffic Effects.</h3>
         <p>Investigating the impact that inter communication between self-driving cars has on overall traffic flow.</p>
       </div>
-    </a>
+    </div>
 
     <div class="card empty"><p>More projects coming soon.</p></div>
 
   </div>
 </main>
 
-<footer class="foot wrap">ePortfolio</footer>
+<footer class="foot wrap">Julian Scharler</footer>
+<script>
+  // Play a tile's video while the mouse is over it (or it has keyboard focus), pause and rewind after.
+  document.querySelectorAll('video.hover-play').forEach(v => {
+    const card = v.closest('.card');
+    const play = () => v.play().catch(() => {});
+    const stop = () => { v.pause(); v.currentTime = 0; };
+    card.addEventListener('mouseenter', play);
+    card.addEventListener('mouseleave', stop);
+    card.addEventListener('focusin', play);
+    card.addEventListener('focusout', stop);
+  });
+</script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Durban Harbour in 3D · ePortfolio</title>
+<title>Durban Harbour in 3D · Julian Scharler</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -35,7 +35,7 @@
   <a class="brand" href="../../">ePortfolio</a>
   <a href="../../">Home</a>
   <a href="../">Projects</a>
-  <a href="../../publications/">Publications</a>
+  <a href="../../publications/">Papers</a>
   <a href="../../experience/">Experience</a>
 </nav>
 
@@ -65,12 +65,7 @@
         <li><b>4</b><span><strong>Web model</strong>Exported with Qgis2threejs, compressed from 26.6&nbsp;MB to 1.35&nbsp;MB, and displayed with three.js.</span></li>
       </ol>
 
-      <h2 style="margin-top:40px">Challenges</h2>
-      <ol class="steps">
-        <li><b>1</b><span><strong>Wrong height field</strong>The first surface was interpolated from the feature ID instead of the height, producing values in the millions. Checking the raster statistics exposed it.</span></li>
-        <li><b>2</b><span><strong>Interpolation artefacts</strong>TIN stretched long triangles across the sea and areas without contours, which had to be masked out.</span></li>
-        <li><b>3</b><span><strong>Software conflict</strong>Qgis2threejs failed because two GDAL versions were loaded at once; aligning the Python GDAL bindings with QGIS fixed the export.</span></li>
-      </ol>
+      
     </section>
 
     <aside class="side">
@@ -79,7 +74,6 @@
         <div class="facts">
           <div><strong>28 × 44 km</strong>area modelled</div>
           <div><strong>~260 m</strong>highest point</div>
-          <div><strong>93k</strong>terrain triangles</div>
         </div>
       </div>
       <div class="box">
@@ -87,7 +81,6 @@
         <ul>
           <li>QGIS (reprojection, TIN interpolation, 3D view)</li>
           <li>Qgis2threejs (web export)</li>
-          <li>three.js (web viewer)</li>
         </ul>
       </div>
       <div class="box">
@@ -95,14 +88,14 @@
         <ul>
           <li>Contours: eThekwini Municipality Open GIS Data</li>
           <li>Imagery: Esri World Imagery (Esri, Maxar, Earthstar Geographics and the GIS user community)</li>
-          <li>Heights are exaggerated; not for navigation.</li>
+          <li>Note: Heights are exaggerated; not for navigation.</li>
         </ul>
       </div>
     </aside>
   </div>
 </main>
 
-<footer class="foot wrap">ePortfolio</footer>
+<footer class="foot wrap">Julian Scharler</footer>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
