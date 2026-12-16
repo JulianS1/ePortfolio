@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · ePortfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .head { padding: 32px 0 24px; }
+  .head p { max-width: 620px; margin: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 24px; padding-bottom: 48px; }
+  .card { display: flex; flex-direction: column; background: var(--card); border-radius: 20px; overflow: hidden; text-decoration: none; transition: transform .2s; }
+  a.card:hover { transform: translateY(-4px); }
+  .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--line); }
+  .card .body { padding: 18px 20px 22px; }
+  .card h3 { font-size: 22px; margin-bottom: 6px; }
+  .card p { margin: 0; color: var(--soft); }
+  .card .meta { font-size: 13px; font-weight: 600; color: var(--acc); margin-bottom: 6px; }
+  .card.empty { border: 2px dashed var(--line); background: none; justify-content: center; align-items: center; min-height: 260px; color: var(--soft); text-align: center; padding: 24px; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="../">ePortfolio</a>
+  <a href="../">Home</a>
+  <a href="./" aria-current="page">Projects</a>
+  <a href="../publications/">Publications</a>
+  <a href="../experience/">Experience</a>
+</nav>
+
+<main class="wrap">
+  <div class="head">
+    <h1>Projects</h1>
+    <p class="soft">Selected work in GIS, spatial analysis and 3D visualisation.</p>
+  </div>
+
+  <div class="grid">
+
+    <!-- <a class="card" href="durban-harbour/">
+      <img src="../assets/img/durban-thumb.jpg" alt="3D terrain model of Durban harbour draped with satellite imagery" loading="lazy">
+      <div class="body">
+        <div class="meta">QGIS · 3D terrain · Web</div>
+        <h3>Durban Harbour in 3D</h3>
+        <p>A terrain model of the port and its surrounding ridges, built from 2 m contours and published as an interactive web model.</p>
+      </div>
+    </a> -->
+
+    <!--
+      TO ADD A PROJECT: copy this block, remove the comment marks, and change the text.
+      1. Make a folder next to "durban-harbour", e.g. projects/my-project/
+      2. Copy durban-harbour/index.html into it and edit the text
+      3. Put a screenshot in assets/img/ (about 1200 × 750 px, .jpg)
+
+    <a class="card" href="my-project/">
+      <img src="../assets/img/my-project-thumb.jpg" alt="Describe the picture" loading="lazy">
+      <div class="body">
+        <div class="meta">Tools · Topic</div>
+        <h3>Project title</h3>
+        <p>One or two sentences about the project.</p>
+      </div>
+    </a>
+    -->
+    <a class="card" href="Thesis/">
+      <img src="../assets/img/thesis-thumb.jpg" alt="Describe the picture" loading="lazy">
+      <div class="body">
+        <div class="meta">Tools · Topic</div>
+        <h3>BSc Thesis</h3>
+        <p>Examining the effect of heavy metal and chemical pollutants on the abundance of Nephtyidae in sediments, using explainable machine learning.</p>
+      </div>
+    </a>
+
+    <a class="card" href="flood-mapping/">
+      <img src="../assets/img/mozambique.png" alt="Describe the picture" loading="lazy">
+      <div class="body">
+        <div class="meta">Tools · Topic</div>
+        <h3>Flood Mapping</h3>
+        <p>Project completed in SNAP and QGIS, to map the extent of the January 2026 floods in Mozambique.</p>
+      </div>
+    </a>
+
+    <a class="card" href="air-quality/">
+      <img src="../assets/img/air-quality-thumb.jpg" alt="Describe the picture" loading="lazy">
+      <div class="body">
+        <div class="meta">Tools · Topic</div>
+        <h3>Air Quality</h3>
+        <p>An web page which uses a LSTM to predict future air quality and weather conditions in Utrecht i nthe netherlands, using live data.</p>
+      </div>
+    </a>
+
+    <a class="card" href="traffic/">
+      <img src="../assets/img/traffic-thumb.jpg" alt="Describe the picture" loading="lazy">
+      <div class="body">
+        <div class="meta">Tools · Topic</div>
+        <h3>Self-driving Cars' Traffic Effects.</h3>
+        <p>Investigating the impact that inter communication between self-driving cars has on overall traffic flow.</p>
+      </div>
+    </a>
+
+    <div class="card empty"><p>More projects coming soon.</p></div>
+
+  </div>
+</main>
+
+<footer class="foot wrap">ePortfolio</footer>
+</body>
+</html>

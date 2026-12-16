@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experience · ePortfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .head { padding: 32px 0 24px; }
+  .head p { max-width: 620px; margin: 0; }
+  .section { font-size: 22px; color: var(--soft); margin: 32px 0 12px; }
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .item { background: var(--card); border-radius: 20px; padding: 20px 24px; }
+  .item .meta { font-size: 13px; font-weight: 600; color: var(--acc); margin-bottom: 6px; }
+  .item h3 { font-size: 20px; line-height: 1.25; margin-bottom: 6px; }
+  .item .where { margin: 0; }
+  .item ul { margin: 10px 0 0; padding-left: 20px; color: var(--soft); }
+  .item ul li { margin-top: 2px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .links .btn { min-height: 36px; padding: 0 14px; font-size: 14px; }
+  .empty { border: 2px dashed var(--line); border-radius: 20px; padding: 24px; text-align: center; color: var(--soft); margin: 32px 0 48px; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="../">ePortfolio</a>
+  <a href="../">Home</a>
+  <a href="../projects/">Projects</a>
+  <a href="../publications/">Publications</a>
+  <a href="./" aria-current="page">Experience</a>
+</nav>
+
+<main class="wrap">
+  <div class="head">
+    <h1>Experience</h1>
+    <p class="soft">Degrees, courses and certifications.</p>
+  </div>
+
+  <!--
+    TO ADD AN ENTRY: copy one <li class="item"> block below and change the text.
+    - Put the most recent first.
+    - "meta" is the dates, e.g. 2022 – 2024, or 2025 – present.
+    - Add or remove <li> lines in the bullet list as you need (thesis, major, awards, key modules).
+    - Delete the links block if you have nothing to link to. To host a certificate yourself,
+      put it in experience/files/ and link to it as href="files/my-certificate.pdf".
+    - Delete the whole "Courses & certifications" section if you don't need it.
+  -->
+
+  <h2 class="section">Degrees</h2>
+  <ol class="list">
+
+    <li class="item">
+      <div class="meta">2026-</div>
+      <h3>Copernicus Master For Digital Earth: Data Science Track</h3>
+      <p class="where soft">University of Salzburg · Salzburg, Austria; University Bretagne Sud · Vannes, France</p>
+      <!-- <ul>
+        <li>Thesis: Title of your thesis</li>
+        <li>Supervisor: Name</li>
+        <li>Graduated with distinction</li>
+      </ul> -->
+      <div class="links">
+        <a class="btn" href="../projects/Thesis/">Thesis project</a>
+      </div>
+    </li>
+
+    <li class="item">
+      <div class="meta">2021 – 2024</div>
+      <h3>BSc in Geography and Environmental Science</h3>
+      <p class="where soft">University of Groningen · Groningen, Netherlands</p>
+      <ul>
+        <li>BSc Artificial Intelligence</li>
+        <li>Key modules: Machine Learning, Object Oriented Programming, Statistics, Cognitive Psychology</li>
+      </ul>
+    </li>
+
+  </ol>
+
+  <h2 class="section">Professional Experience</h2>
+  <ol class="list">
+
+    <li class="item">
+      <div class="meta">2025 - 2026</div>
+      <h3>Research Assistant at AIRU, University of Cape Town</h3>
+      <p class="where soft">Developing machine learning pipelines and assisting with paper writing and research.</p>
+      <div class="links">
+        <a class="btn" href="files/my-certificate.pdf">Certificate</a>
+      </div>
+    </li>
+
+  </ol>
+
+  <div class="empty"><p>More to come.</p></div>
+</main>
+
+<footer class="foot wrap">ePortfolio</footer>
+</body>
+</html>

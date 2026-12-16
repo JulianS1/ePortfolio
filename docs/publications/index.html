@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publications · ePortfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .head { padding: 32px 0 24px; }
+  .head p { max-width: 620px; margin: 0; }
+  .year { font-size: 22px; color: var(--soft); margin: 32px 0 12px; }
+  .pubs { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .pub { background: var(--card); border-radius: 20px; padding: 20px 24px; }
+  .pub .meta { font-size: 13px; font-weight: 600; color: var(--acc); margin-bottom: 6px; }
+  .pub h3 { font-size: 20px; line-height: 1.25; margin-bottom: 6px; }
+  .pub .authors { margin: 0; }
+  .pub .authors b { color: var(--ink); }
+  .pub .venue { margin: 2px 0 0; font-style: italic; }
+  .pub p.note { margin: 10px 0 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .links .btn { min-height: 36px; padding: 0 14px; font-size: 14px; }
+  .empty { border: 2px dashed var(--line); border-radius: 20px; padding: 24px; text-align: center; color: var(--soft); margin: 32px 0 48px; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="../">ePortfolio</a>
+  <a href="../">Home</a>
+  <a href="../projects/">Projects</a>
+  <a href="./" aria-current="page">Publications</a>
+  <a href="../experience/">Experience</a>
+</nav>
+
+<main class="wrap">
+  <div class="head">
+    <h1>Publications</h1>
+    <p class="soft">Papers, reports, posters and talks.</p>
+  </div>
+
+  <!--
+    TO ADD A PUBLICATION: copy one <li class="pub"> block below and change the text.
+    - Put newest first. Start a new year with <h2 class="year">YEAR</h2> and a new <ol class="pubs">.
+    - Wrap your own name in <b>…</b> so it stands out in the author list.
+    - "meta" is the type: Journal article · Conference paper · Thesis · Report · Poster · Talk
+    - Delete any link button you don't have. To host a PDF yourself, put it in
+      publications/files/ and link to it as href="files/my-paper.pdf".
+  -->
+
+  <h2 class="year">2025</h2>
+  <ol class="pubs">
+
+    <li class="pub">
+      <div class="meta">BSc Thesis</div>
+      <h3>BMW: Bayesian Modelling of Worms Assessing the impact of individual pollutants on Nephtyidae abundance in South African Harbours through Bayesian Modelling</h3>
+      <p class="authors soft"><b>Julian Scharler</b></p>
+      <!-- <p class="venue soft">Journal Name, vol. 12, no. 3, pp. 45–67</p> -->
+      <p class="note soft">This thesis explores the use of Bayesian modelling, among other techniques, to assess the impact of individual pollutants on the abundance of Nephtyidae in sediments. The most impactful pollutants were shared across models, and the imapct on species abundance could be extracted as a function of the concentraiton of a specific pollutant.</p>
+      <div class="links">
+        <a class="btn main" href="https://fse.studenttheses.ub.rug.nl/34604/">DOI</a>
+      </div>
+    </li>
+
+  </ol>
+
+  <!-- <h2 class="year">2026</h2>
+  <ol class="pubs">
+
+    <li class="pub">
+      <div class="meta">Conference paper</div>
+      <h3>Title of the publication</h3>
+      <p class="authors soft"><b>Your Name</b>, Co-author One</p>
+      <p class="venue soft">Conference Name, City, Country</p>
+      <div class="links">
+        <a class="btn" href="#">Slides</a>
+      </div>
+    </li>
+
+  </ol> -->
+
+  <div class="empty"><p>More publications coming soon.</p></div>
+</main>
+
+<footer class="foot wrap">ePortfolio</footer>
+</body>
+</html>

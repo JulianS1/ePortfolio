@@ -3,200 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Durban Harbour in 3D</title>
-<meta name="claude:search" content="A portfolio page with a 3D terrain model of Durban harbour and the surrounding hills floating slowly behind the text. Visitors can switch to an explore mode to orbit and zoom the satellite-draped landscape. It works like an animated hero background or interactive 3D map showcase for a GIS e-portfolio.">
+<title>Julian Scharler</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#d9ecf0,#0b222c);--ink:light-dark(#10232c,#eaf3f1);--soft:light-dark(#3c5660,#a9c2c4);--panel:light-dark(#ffffffd9,#0b222cd1);--line:light-dark(#10232c26,#eaf3f126);--acc:light-dark(#d3401f,#ff6a45)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-weight:800;line-height:1.05;margin:0 0 .4em}
-a{color:inherit}
-button{font:600 16px Overpass,system-ui,sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
-button.main{background:var(--acc);border-color:var(--acc);color:#fff}
-button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  .hero { position: relative; z-index: 2; min-height: calc(100svh - 80px); display: flex; align-items: center; }
+  .hero .text { max-width: 520px; }
+  .hero p { font-size: 17px; margin: 0 0 24px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .social { display: flex; gap: 12px; margin-top: 20px; }
+  .social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--ink); color: var(--ink); transition: background .2s, color .2s, border-color .2s; }
+  .social a:hover { background: var(--acc); border-color: var(--acc); color: #fff; }
+  .social svg { width: 20px; height: 20px; fill: currentColor; }
+  .logos { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; }
+  .logos .label { width: 100%; font-size: 13px; font-weight: 600; color: var(--soft); margin: 0; }
+  .logos span { display: grid; place-items: center; height: 64px; padding: 10px 16px; background: #fff; border-radius: 12px; }
+  .logos span[hidden] { display: none; }
+  .logos img { max-height: 44px; max-width: 140px; width: auto; }
+  .credit { position: fixed; z-index: 2; right: 16px; bottom: 16px; font-size: 13px; }
+  .credit a { color: var(--soft); }
+  @media (max-width: 800px) {
+    .hero { align-items: flex-end; padding-bottom: 56px; }
+    .hero .text { background: var(--panel); padding: 20px; border-radius: 16px; backdrop-filter: blur(6px); }
+  }
 </style>
 </head>
 <body>
 
-<style>
-#stage{position:fixed;inset:0;z-index:0;pointer-events:none}
-#stage canvas{display:block;width:100%;height:100%}
-#tag{position:fixed;z-index:1;left:0;top:0;pointer-events:none;font:600 13px Overpass,sans-serif;color:#fff;background:#10232ccc;padding:3px 9px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .4s}
-#tag::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:6px;vertical-align:1px}
-#load{position:fixed;z-index:1;right:16px;bottom:16px;font-size:13px;color:var(--soft)}
-body.explore #stage{pointer-events:auto;cursor:grab}
-body.explore main{opacity:0;pointer-events:none}
-#back{position:fixed;z-index:3;left:16px;top:16px;display:none;background:var(--panel);backdrop-filter:blur(6px)}
-body.explore #back{display:block}
-</style>
-<div id="stage"></div>
-<div id="tag">Port of Durban</div>
-<div id="load">Loading model…</div>
-<button id="back" type="button">← Back to page</button>
+<!-- The floating 3D model behind the page -->
+<div class="terrain-bg" id="bg"></div>
 
-<style>
-main{position:relative;z-index:2;transition:opacity .4s}
-.hero{min-height:100svh;display:flex;align-items:center;padding:24px clamp(16px,5vw,64px)}
-.hero>div{max-width:520px}
-.hero h1{font-size:clamp(40px,6vw,64px)}
-.hero p{font-size:17px;color:var(--soft);margin:0 0 24px}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.kicker{font-weight:600;color:var(--acc);margin:0 0 8px}
-@media(max-width:800px){.hero{align-items:flex-end;padding-bottom:40px}.hero>div{background:var(--panel);padding:20px;border-radius:16px;backdrop-filter:blur(6px)}}
-</style>
-<main>
-<section class="hero"><div>
-<p class="kicker">GIS project</p>
-<h1>Durban Harbour in 3D</h1>
-<p>A terrain model of the port and the ridges around it, built from municipal 2&nbsp;m contours and draped with satellite imagery. Scroll to turn the model, or explore it yourself.</p>
-<div class="btns"><button class="main" id="go" type="button">Explore the model</button><button id="copy" type="button">Copy embed code</button></div>
-<p id="copied" style="font-size:13px;margin:10px 0 0;min-height:1em"></p>
-</div></section>
+<nav class="nav">
+  <a class="brand" href="./">ePortfolio</a>
+  <a href="./" aria-current="page">Home</a>
+  <a href="projects/">Projects</a>
+  <a href="publications/">Publications</a>
+  <a href="experience/">Experience</a>
+</nav>
 
-<style>
-.band{padding:56px clamp(16px,5vw,64px)}
-.band .in{max-width:620px;background:var(--panel);backdrop-filter:blur(8px);border-radius:20px;padding:clamp(20px,4vw,36px)}
-.band h2{font-size:clamp(28px,4vw,40px)}
-.steps{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}
-.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
-.steps b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800}
-.steps span{color:var(--soft)}.steps strong{display:block;color:var(--ink)}
-.facts{display:flex;flex-wrap:wrap;gap:12px 28px;margin:24px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
-.facts div{font-size:13px;color:var(--soft)}.facts strong{display:block;font-size:28px;line-height:1.1;color:var(--ink)}
-</style>
-<section class="band"><div class="in">
-<h2>From contour lines to a floating landscape</h2>
-<p style="color:var(--soft);margin:0">Built entirely with free software in QGIS, then trimmed for the web.</p>
-<ol class="steps">
-<li><b>1</b><span><strong>Contours</strong>eThekwini Municipality’s 2&nbsp;m contour lines, reprojected to WGS&nbsp;84 / UTM zone 36S.</span></li>
-<li><b>2</b><span><strong>Elevation model</strong>Contours densified to points and turned into a surface with TIN interpolation.</span></li>
-<li><b>3</b><span><strong>Imagery</strong>Satellite imagery draped over the terrain, with heights exaggerated about 4.5× so the ridges read clearly.</span></li>
-<li><b>4</b><span><strong>Web model</strong>Exported with Qgis2threejs, then compressed from 26.6&nbsp;MB to 1.35&nbsp;MB for fast loading.</span></li>
-</ol>
-<div class="facts">
-<div><strong>28 × 44 km</strong>area modelled</div>
-<div><strong>~260 m</strong>highest point</div>
-<div><strong>93k</strong>terrain triangles</div>
-</div>
-</div></section>
-
-<style>
-footer{padding:24px clamp(16px,5vw,64px) 40px;font-size:13px;color:var(--soft)}
-footer p{max-width:620px;margin:0;background:var(--panel);padding:14px 18px;border-radius:12px}
-</style>
-<footer><p>Data: contours © eThekwini Municipality Open GIS Data. Imagery: Esri World Imagery (Esri, Maxar, Earthstar Geographics and the GIS user community). Heights are exaggerated; not for navigation.</p></footer>
+<main class="hero wrap">
+  <div class="text">
+    <!-- EDIT: your own heading and introduction -->
+    <h1>About Me</h1>
+    <p class="soft">I am a geoinformatics student with a strong background in machine learning and artificial intelligence.</p>
+    <p class="soft">At this moment I am pursuing a master's degree in the Data Science track of the Copernicus Master for Digital Earth.</p>
+    <p class="soft"> The rotating model on the right is a 3D render of Durban, South Africa, my home town.</p>
+    <div class="btns">
+      <a class="btn main" href="projects/">View projects</a>
+      <a class="btn" href="projects/durban-harbour/">Explore the 3D model</a>
+    </div>
+    <div class="social">
+      <a href="https://www.linkedin.com/in/julian-scharler-884793317/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+      <a href="https://github.com/JulianS1" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      </a>
+      <a href="https://scholar.google.com/citations?user=PJRsDXIAAAAJ" aria-label="Google Scholar" title="Google Scholar" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>
+      </a>
+    </div>
+    <div class="logos">
+      <p class="label">Copernicus Master in Digital Earth</p>
+      <span><img src="assets/img/logo-cde.jpg" alt="Copernicus Master in Digital Earth" title="Copernicus Master in Digital Earth" onerror="this.parentElement.hidden=true"></span>
+      <span><img src="assets/img/logo-ubs.jpg" alt="Université Bretagne Sud" title="Université Bretagne Sud" onerror="this.parentElement.hidden=true"></span>
+      <span><img src="assets/img/logo-plus.png" alt="Paris Lodron University of Salzburg" title="Paris Lodron University of Salzburg" onerror="this.parentElement.hidden=true"></span>
+    </div>
+  </div>
 </main>
+
+<p class="credit"><a href="projects/durban-harbour/">Background: Durban Harbour in 3D →</a></p>
+<p class="credit"><a href="projects/Thesis/">Background: BSc Thesis →</a></p>
+<p class="credit"><a href="projects/traffic/">Background: Traffic Analysis →</a></p>
+<p class="credit"><a href="projects/air-quality/">Background: Air Quality Analysis →</a></p>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
-import * as THREE from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-{
-const MODEL = 'durban-harbour.glb';
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const stage = document.getElementById('stage'), load = document.getElementById('load'), tag = document.getElementById('tag');
-
-const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-stage.appendChild(renderer.domElement);
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 200);
-scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 1.6));
-const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-6, 10, -4); scene.add(sun);
-
-const pivot = new THREE.Group(); scene.add(pivot);   // turns and floats
-const holder = new THREE.Group(); pivot.add(holder); // centres and scales the model
-const marker = new THREE.Object3D();
-
-// soft shadow under the floating block
-const c = document.createElement('canvas'); c.width = c.height = 128;
-const g = c.getContext('2d'), grd = g.createRadialGradient(64,64,0,64,64,64);
-grd.addColorStop(0,'rgba(0,0,0,.45)'); grd.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle = grd; g.fillRect(0,0,128,128);
-const shadow = new THREE.Mesh(new THREE.PlaneGeometry(9, 12), new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c), transparent:true, depthWrite:false}));
-shadow.rotation.x = -Math.PI/2; shadow.position.y = -1.6; scene.add(shadow);
-
-const controls = new OrbitControls(camera, renderer.domElement);
-controls.enabled = false; controls.enableDamping = true; controls.minDistance = 5; controls.maxDistance = 40; controls.maxPolarAngle = 1.45;
-
-const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
-loader.load(MODEL, gltf => {
-  const m = gltf.scene;
-  m.traverse(o => {
-    if (!o.isMesh) return;
-    if (o.material.map) return;
-    // the flattened base copy (it shows through the water gaps) becomes unlit sea; the side walls become soil
-    if (o.geometry.attributes.normal) o.material = new THREE.MeshBasicMaterial({color:0x24495a, side:THREE.DoubleSide});
-    else { o.geometry.computeVertexNormals(); o.material = new THREE.MeshStandardMaterial({color:0x6e5a48, roughness:1, side:THREE.DoubleSide}); }
-  });
-  marker.position.set(1000, 30, 650); m.add(marker);       // harbour, in model metres
-  const box = new THREE.Box3().setFromObject(m), size = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3());
-  const s = 10 / Math.max(size.x, size.z);
-  holder.scale.set(s, s * 1.5, s);                          // extra 1.5× on top of the export's 3×
-  holder.position.set(-mid.x * s, -box.min.y * s * 1.5, -mid.z * s);
-  holder.add(m);
-  load.remove(); tag.style.opacity = 1;
-}, e => { const mb = n => (n / 1048576).toFixed(1); load.textContent = `Loading model… ${mb(e.loaded || 0)}${e.total ? ' / ' + mb(e.total) : ''} MB`; },
-() => { load.textContent = 'The 3D model could not load. Keep durban-harbour.glb next to this page.'; });
-
-let px = 0, py = 0, explore = false;
-addEventListener('pointermove', e => { px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5; });
-
-function size() {
-  const w = innerWidth, h = innerHeight;
-  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-}
-addEventListener('resize', size); size();
-
-function home() {
-  const wide = innerWidth > 800;
-  pivot.position.x = wide ? 3 : 0;
-  shadow.position.x = pivot.position.x;
-  camera.position.set(0, 9, wide ? 15 : 21); camera.lookAt(0, wide ? 0 : -3.2, 0);
-  controls.target.set(pivot.position.x, 0, 0);
-}
-home(); addEventListener('resize', () => explore || home());
-
-const go = document.getElementById('go'), back = document.getElementById('back');
-function setExplore(on) {
-  explore = on; document.body.classList.toggle('explore', on); controls.enabled = on;
-  if (on) { pivot.position.x = 0; shadow.position.x = 0; controls.target.set(0, 0, 0); camera.position.set(0, 8, 16); back.focus(); }
-  else { home(); go.focus(); }
-}
-go.addEventListener('click', () => setExplore(true));
-back.addEventListener('click', () => setExplore(false));
-addEventListener('keydown', e => { if (e.key === 'Escape' && explore) setExplore(false); });
-
-const snippet = `<script type="module" src="https://unpkg.com/@google/model-viewer@4.0.0/dist/model-viewer.min.js"><\/script>
-<model-viewer src="durban-harbour.glb" alt="3D model of Durban harbour" camera-controls auto-rotate rotation-per-second="8deg" camera-orbit="0deg 60deg auto" interaction-prompt="none" style="width:100%;height:600px;background:transparent"></model-viewer>`;
-document.getElementById('copy').addEventListener('click', async () => {
-  const out = document.getElementById('copied');
-  try { await navigator.clipboard.writeText(snippet); out.textContent = 'Embed code copied. Upload durban-harbour.glb next to the page that uses it.'; }
-  catch { out.textContent = 'Copy was blocked here. The page source contains the snippet.'; }
-});
-
-const clock = new THREE.Clock(), v = new THREE.Vector3();
-renderer.setAnimationLoop(() => {
-  const t = clock.getElapsedTime();
-  if (explore) { controls.update(); pivot.rotation.set(0, pivot.rotation.y, 0); pivot.position.y = 0; }
-  else {
-    const turn = still ? 0 : t * 0.04;
-    pivot.rotation.y = -0.5 + turn + scrollY * 0.0012 + px * 0.25;
-    pivot.rotation.x = py * 0.08;
-    pivot.position.y = still ? 0 : Math.sin(t * 0.7) * 0.12;
-  }
-  renderer.render(scene, camera);
-  if (holder.children.length) {
-    marker.getWorldPosition(v).project(camera);
-    tag.style.transform = `translate(${(v.x * .5 + .5) * innerWidth - 10}px, ${(-v.y * .5 + .5) * innerHeight - 30}px)`;
-  }
-});
-}
+  import { mountTerrain } from './assets/terrain.js';
+  mountTerrain(document.getElementById('bg'), { src: 'assets/durban-harbour.glb', mode: 'background' });
 </script>
 </body>
-</html>
+</html>https://eodc.jobs.eu/

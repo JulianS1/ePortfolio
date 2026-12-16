@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Durban Harbour in 3D · ePortfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  .head { padding: 24px 0 20px; }
+  .head p { max-width: 660px; margin: 0; font-size: 17px; }
+  .back { display: inline-block; margin-bottom: 12px; font-weight: 600; text-decoration: none; color: var(--soft); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 14px 0 0; font-size: 14px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; padding: 48px 0; }
+  @media (max-width: 800px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+  .steps { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 16px; }
+  .steps li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; }
+  .steps b { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--acc); color: #fff; font-weight: 800; }
+  .steps strong { display: block; }
+  .steps span { color: var(--soft); }
+  .side { display: grid; gap: 24px; align-content: start; }
+  .box { background: var(--card); border-radius: 20px; padding: 22px 24px; }
+  .box h3 { font-size: 20px; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 16px; }
+  .facts strong { display: block; font-size: 26px; line-height: 1.1; }
+  .facts div { font-size: 13px; color: var(--soft); }
+  .box ul { margin: 0; padding-left: 1.2em; color: var(--soft); }
+  .box li + li { margin-top: 6px; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="../../">ePortfolio</a>
+  <a href="../../">Home</a>
+  <a href="../">Projects</a>
+  <a href="../../publications/">Publications</a>
+  <a href="../../experience/">Experience</a>
+</nav>
+
+<main class="wrap">
+  <div class="head">
+    <a class="back" href="../../">← Back to home</a>
+    <h1>Durban Harbour in 3D</h1>
+    <p class="soft">A terrain model of the Port of Durban and the ridges around it, built from municipal 2&nbsp;m contours, draped with satellite imagery and published as an interactive web model.</p>
+  </div>
+
+  <!-- The interactive 3D viewer -->
+  <div class="terrain-viewer" id="viewer" aria-label="Interactive 3D model of Durban harbour"></div>
+  <div class="bar">
+    <button class="btn" id="reset" type="button">Reset view</button>
+    <span class="soft">Drag to rotate · scroll or pinch to zoom · right-drag or two fingers to pan</span>
+  </div>
+
+  <div class="cols">
+    <section>
+      <!-- EDIT: rewrite this in your own words -->
+      <h2>How it was made</h2>
+      <p class="soft">Built entirely with free software in QGIS, then trimmed for the web.</p>
+      <ol class="steps">
+        <li><b>1</b><span><strong>Contours</strong>eThekwini Municipality’s 2&nbsp;m contour lines, reprojected to WGS&nbsp;84 / UTM zone 36S.</span></li>
+        <li><b>2</b><span><strong>Elevation model</strong>Contours densified to points and turned into a surface with TIN interpolation.</span></li>
+        <li><b>3</b><span><strong>Imagery</strong>Satellite imagery draped over the terrain, with heights exaggerated about 4.5× so the ridges read clearly.</span></li>
+        <li><b>4</b><span><strong>Web model</strong>Exported with Qgis2threejs, compressed from 26.6&nbsp;MB to 1.35&nbsp;MB, and displayed with three.js.</span></li>
+      </ol>
+
+      <h2 style="margin-top:40px">Challenges</h2>
+      <ol class="steps">
+        <li><b>1</b><span><strong>Wrong height field</strong>The first surface was interpolated from the feature ID instead of the height, producing values in the millions. Checking the raster statistics exposed it.</span></li>
+        <li><b>2</b><span><strong>Interpolation artefacts</strong>TIN stretched long triangles across the sea and areas without contours, which had to be masked out.</span></li>
+        <li><b>3</b><span><strong>Software conflict</strong>Qgis2threejs failed because two GDAL versions were loaded at once; aligning the Python GDAL bindings with QGIS fixed the export.</span></li>
+      </ol>
+    </section>
+
+    <aside class="side">
+      <div class="box">
+        <h3>At a glance</h3>
+        <div class="facts">
+          <div><strong>28 × 44 km</strong>area modelled</div>
+          <div><strong>~260 m</strong>highest point</div>
+          <div><strong>93k</strong>terrain triangles</div>
+        </div>
+      </div>
+      <div class="box">
+        <h3>Tools</h3>
+        <ul>
+          <li>QGIS (reprojection, TIN interpolation, 3D view)</li>
+          <li>Qgis2threejs (web export)</li>
+          <li>three.js (web viewer)</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Data</h3>
+        <ul>
+          <li>Contours: eThekwini Municipality Open GIS Data</li>
+          <li>Imagery: Esri World Imagery (Esri, Maxar, Earthstar Geographics and the GIS user community)</li>
+          <li>Heights are exaggerated; not for navigation.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="foot wrap">ePortfolio</footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+  import { mountTerrain } from '../../assets/terrain.js';
+  const view = mountTerrain(document.getElementById('viewer'), { src: '../../assets/durban-harbour.glb', mode: 'viewer' });
+  document.getElementById('reset').addEventListener('click', () => view.reset());
+</script>
+</body>
+</html>

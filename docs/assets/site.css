@@ -1,0 +1,48 @@
+/* Shared styles for every page of the ePortfolio */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#d9ecf0, #0b222c);
+  --ink: light-dark(#10232c, #eaf3f1);
+  --soft: light-dark(#3c5660, #a9c2c4);
+  --panel: light-dark(#ffffffd9, #0b222cd1);
+  --card: light-dark(#ffffff, #12303c);
+  --line: light-dark(#10232c26, #eaf3f126);
+  --acc: light-dark(#d3401f, #ff6a45);
+  --wrap: 1100px;
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 Overpass, system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3 { font-weight: 800; line-height: 1.05; margin: 0 0 .4em; }
+h1 { font-size: clamp(40px, 6vw, 64px); }
+h2 { font-size: clamp(28px, 4vw, 40px); }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 clamp(16px, 5vw, 48px); }
+.soft { color: var(--soft); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; font: 600 16px Overpass, system-ui, sans-serif; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; text-decoration: none; }
+.btn.main { background: var(--acc); border-color: var(--acc); color: #fff; }
+.btn:focus-visible, a:focus-visible { outline: 3px solid var(--acc); outline-offset: 3px; }
+
+/* top navigation (same on every page) */
+.nav { position: relative; z-index: 3; display: flex; align-items: center; gap: 8px 24px; flex-wrap: wrap; max-width: var(--wrap); margin: 0 auto; padding: 16px clamp(16px, 5vw, 48px); }
+.nav .brand { font-weight: 800; font-size: 20px; text-decoration: none; margin-right: auto; }
+.nav a:not(.brand) { text-decoration: none; font-weight: 600; padding: 10px 0; border-bottom: 2px solid transparent; }
+.nav a[aria-current] { border-color: var(--acc); }
+
+/* 3D model: background mode (home page) */
+.terrain-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+/* 3D model: viewer mode (project page) */
+.terrain-viewer { position: relative; height: min(70vh, 640px); border-radius: 20px; overflow: hidden; background: light-dark(#c6e1e7, #08191f); cursor: grab; touch-action: none; }
+.terrain-viewer:active { cursor: grabbing; }
+.terrain-bg canvas, .terrain-viewer canvas { display: block; width: 100%; height: 100%; }
+.terrain-status { position: absolute; right: 16px; bottom: 16px; font-size: 13px; color: var(--soft); }
+.terrain-bg .terrain-status { position: fixed; }
+.terrain-tag { position: absolute; left: 0; top: 0; pointer-events: none; font: 600 13px Overpass, sans-serif; color: #fff; background: #10232ccc; padding: 3px 9px; border-radius: 999px; white-space: nowrap; opacity: 0; transition: opacity .4s; }
+.terrain-tag.on { opacity: 1; }
+.terrain-tag::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--acc); margin-right: 6px; vertical-align: 1px; }
+
+/* footer */
+.foot { position: relative; z-index: 2; padding-block: 32px 40px; font-size: 13px; color: var(--soft); }
